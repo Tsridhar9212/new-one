@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ROYAL ENFIELD | Pure Motorcycling</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Poppins, sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    font-family: Oswald;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #d9d9d9;
+}
+
+.logo span {
+    color: #e32636;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 28px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ed2639;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+    linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.25)),
+    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    padding: 10%;
+    animation: heroIn 1.5s ease;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes heroIn {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero h1 {
+    font-family: Oswald;
+    font-size: clamp(55px,10vw,125px);
+    line-height: 1;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 25px #000;
+}
+
+.hero h1 span {
+    color: #e32636;
+}
+
+.hero p {
+    color: #bbb;
+    margin: 25px 0;
+    letter-spacing: 5px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #d82035;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: .4s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 30px #e32636;
+    transform: translateY(-5px);
+}
+
+/* RED GLOW */
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #e32636;
+    filter: blur(180px);
+    opacity: .25;
+    right: 5%;
+    bottom: 5%;
+    animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+    to {
+        opacity: .6;
+        transform: scale(1.4);
+    }
+}
+
+/* SECTIONS */
+
+section {
+    padding: 110px 8%;
+}
+
+.title {
+    font-family: Oswald;
+    font-size: clamp(35px,5vw,55px);
+    text-align: center;
+    margin-bottom: 55px;
+    letter-spacing: 4px;
+}
+
+.title span {
+    color: #e32636;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 5px;
+    transition: .5s;
+}
+
+.about img:hover {
+    transform: scale(1.04);
+}
+
+.about p {
+    line-height: 2;
+    color: #aaa;
+}
+
+/* BIKES */
+
+.bike-section {
+    background: #101010;
+}
+
+.bikes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 30px;
+}
+
+.bike-card {
+    background: #181818;
+    border: 1px solid #292929;
+    overflow: hidden;
+    transition: .5s;
+}
+
+.bike-card:hover {
+    transform: translateY(-15px);
+    border-color: #e32636;
+    box-shadow: 0 10px 40px #e3263633;
+}
+
+.bike-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.bike-card:hover img {
+    transform: scale(1.08);
+}
+
+.bike-info {
+    padding: 25px;
+}
+
+.bike-info h2 {
+    font-family: Oswald;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.bike-info p {
+    color: #aaa;
+    margin: 10px 0 20px;
+}
+
+.bike-info a {
+    color: #e32636;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+/* ADVENTURE */
+
+.adventure {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg,#000b,transparent),
+    url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.adventure h2 {
+    font-family: Oswald;
+    font-size: clamp(40px,7vw,80px);
+}
+
+.adventure p {
+    color: #ccc;
+    margin: 20px 0;
+    max-width: 500px;
+    line-height: 2;
+}
+
+/* EXPERIENCE */
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.stat h2 {
+    font-family: Oswald;
+    color: #e32636;
+    font-size: 50px;
+}
+
+.stat p {
+    color: #aaa;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 50px 20px;
+    text-align: center;
+    background: #050505;
+    border-top: 1px solid #333;
+}
+
+footer h2 {
+    font-family: Oswald;
+    letter-spacing: 5px;
+}
+
+footer p {
+    color: #888;
+    margin-top: 15px;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 1s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CURSOR EFFECT */
+
+.cursor-light {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #e32636;
+    filter: blur(150px);
+    opacity: .12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@media(max-width:768px) {
+    nav {
+        padding: 15px 4%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 7%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor-light" id="light"></div>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">ROYAL <span>ENFIELD</span></div>
+
+    <div>
+        <a href="#home">HOME</a>
+        <a href="#about">LEGACY</a>
+        <a href="#bikes">MOTORCYCLES</a>
+        <a href="#adventure">ADVENTURE</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="glow"></div>
+
+    <div class="hero-content">
+
+        <p>EST. 1901 | PURE MOTORCYCLING</p>
+
+        <h1>
+            BUILT<br>
+            <span>TO RIDE.</span>
+        </h1>
+
+        <p>NOT JUST A MOTORCYCLE. IT'S A LEGACY.</p>
+
+        <a href="#bikes" class="btn">EXPLORE BIKES →</a>
+
+    </div>
+
+</header>
+
+<!-- LEGACY -->
+
+<section id="about" class="reveal">
+
+    <h2 class="title">THE <span>LEGACY</span></h2>
+
+    <div class="about">
+
+        <img
+        src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1000&q=85"
+        alt="Motorcycle">
+
+        <div>
+
+            <h2 style="font-family:Oswald;font-size:35px;">
+                MADE LIKE A GUN
+            </h2>
+
+            <br>
+
+            <p>
+                Since 1901, Royal Enfield has represented the
+                spirit of pure motorcycling. From classic
+                craftsmanship to modern engineering, every
+                motorcycle carries a unique character.
+            </p>
+
+            <br>
+
+            <p>
+                Ride through the city, explore the mountains
+                and create your own journey.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MOTORCYCLES -->
+
+<section class="bike-section reveal" id="bikes">
+
+    <h2 class="title">OUR <span>MOTORCYCLES</span></h2>
+
+    <div class="bikes">
+
+        <div class="bike-card">
+
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=85" alt="Classic motorcycle">
+
+            <div class="bike-info">
+                <h2>CLASSIC 350</h2>
+                <p>Timeless design. Iconic character.</p>
+                <a href="https://www.royalenfield.com/in/en/motorcycles/classic-350/" target="_blank">DISCOVER MORE →</a>
+            </div>
+
+        </div>
+
+        <div class="bike-card">
+
+            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=85" alt="Adventure motorcycle">
+
+            <div class="bike-info">
+                <h2>HIMALAYAN</h2>
+                <p>Adventure begins beyond the roads.</p>
+                <a href="https://www.royalenfield.com/in/en/motorcycles/new-himalayan/" target="_blank">DISCOVER MORE →</a>
+            </div>
+
+        </div>
+
+        <div class="bike-card">
+
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=85" alt="Retro motorcycle">
+
+            <div class="bike-info">
+                <h2>CONTINENTAL GT</h2>
+                <p>Born from the cafe racer spirit.</p>
+                <a href="https://www.royalenfield.com/in/en/motorcycles/continental-gt/" target="_blank">DISCOVER MORE →</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ADVENTURE -->
+
+<section class="adventure reveal" id="adventure">
+
+    <div>
+
+        <h2>
+            LIVE<br>
+            THE <span style="color:#e32636">ADVENTURE.</span>
+        </h2>
+
+        <p>
+            Leave the ordinary behind.
+            Discover new roads, conquer mountains
+            and experience the freedom of riding.
+        </p>
+
+        <a href="https://www.royalenfield.com/in/en/" class="btn" target="_blank">
+            RIDE YOUR STORY
+        </a>
+
+    </div>
+
+</section>
+
+<!-- HIGHLIGHTS -->
+
+<section class="reveal">
+
+    <h2 class="title">THE <span>SPIRIT</span></h2>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2>1901</h2>
+            <p>Our Beginning</p>
+        </div>
+
+        <div class="stat">
+            <h2>125+</h2>
+            <p>Years of Legacy</p>
+        </div>
+
+        <div class="stat">
+            <h2>∞</h2>
+            <p>Roads to Explore</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>ROYAL ENFIELD</h2>
+
+    <p>MADE LIKE A GUN. GOES LIKE A BULLET.</p>
+
+    <p>© 2026 | PURE MOTORCYCLING</p>
+
+</footer>
+
+<script>
+
+// SCROLL REVEAL
+
+const reveals = document.querySelectorAll(".reveal");
+
+function reveal() {
+
+    reveals.forEach(element => {
+
+        if(element.getBoundingClientRect().top <
+           window.innerHeight - 100) {
+
+            element.classList.add("active");
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+
+
+// RED LIGHT MOUSE EFFECT
+
+const light = document.getElementById("light");
+
+document.addEventListener("mousemove", (e) => {
+
+    light.style.left = (e.clientX - 100) + "px";
+    light.style.top = (e.clientY - 100) + "px";
+
+});
+
+</script>
+
+</body>
+</html>
